@@ -139,11 +139,11 @@ export const LineChart = ({ name, seriesFilter }: {
                     axisLabel: {
                         color: (value: string, index: number) => {
                             const originalModel = sortedModels[index];
-                            return originalModel.includes('RWKV') ? '#008AE6' : '#A3A3A3';
+                            return originalModel.toLowerCase().includes('rwkv') ? '#008AE6' : '#A3A3A3';
                         },
                         fontWeight: (value: string, index: number) => {
                             const originalModel = sortedModels[index];
-                            return originalModel.includes('RWKV') ? 'bold' : 'normal';
+                            return originalModel.toLowerCase().includes('rwkv') ? 'bold' : 'normal';
                         },
                         fontSize: isMobile ? 10 : 14,
                         width: isMobile ? 60 : 120,
@@ -156,7 +156,7 @@ export const LineChart = ({ name, seriesFilter }: {
                                 fontSize: (value: string, index: number) => {
                                     if (typeof index === 'number') {
                                         const originalModel = sortedModels[index];
-                                        return originalModel.includes('RWKV') ? (isMobile ? 12 : 16) : (isMobile ? 10 : 14);
+                                        return originalModel.toLowerCase().includes('rwkv') ? (isMobile ? 12 : 16) : (isMobile ? 10 : 14);
                                     }
                                     return isMobile ? 10 : 14;
                                 }

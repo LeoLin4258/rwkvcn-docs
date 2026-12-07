@@ -3,157 +3,153 @@
 export const chartData = [
     {
         name: 'Uncheatable-Eval-14B',
-        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\ncomputer\nscience', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
+        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\nother', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
         datasets: [
-            { label: 'Qwen3-14B-Base', data: [6.845, 10.569, 8.445, 7.942, 7.001, 7.210, 3.439, 3.312] },
-            { label: 'rwkv7-g0b-13.3b-20251114', data: [6.870, 9.848, 8.202, 7.636, 7.108, 7.380, 4.026, 3.892] },
-            { label: 'gemma-3-12b-pt', data: [6.945, 10.540, 7.914, 7.607, 7.286, 7.387, 3.883, 3.997] },
-            { label: 'Qwen2.5-14B', data: [6.951, 10.558, 8.317, 7.944, 7.224, 7.392, 3.625, 3.599] },
-            { label: 'Mistral-Nemo-Base-2407', data: [6.970, 10.165, 8.118, 7.642, 7.287, 7.455, 4.079, 4.042] },
-            { label: 'Motif-2-12.7B-Base', data: [7.099, 10.628, 8.328, 7.897, 7.134, 7.404, 4.189, 4.114] },
-            { label: 'Llama-2-13b-hf', data: [7.540, 10.655, 8.307, 7.901, 7.993, 8.122, 4.795, 5.009] }
+            { label: 'rwkv7-g1m-13.3b-20261130', data: [6.636, 9.166, 8.147, 7.476, 6.644, 6.627, 3.420, 4.971] },
+            { label: 'rwkv7-g1l-13.3b-20261031', data: [6.661, 9.175, 8.144, 7.482, 6.676, 6.653, 3.445, 5.049] },
+            { label: 'Mistral-Nemo-Base-2407', data: [6.778, 9.238, 7.977, 7.402, 6.975, 6.840, 3.586, 5.427] },
+            { label: 'Ministral-3-14B-Base-2512', data: [6.790, 9.743, 8.335, 7.583, 6.722, 6.542, 3.402, 5.204] },
+            { label: 'gemma-3-12b-pt', data: [6.841, 9.780, 7.886, 7.373, 7.048, 6.874, 3.514, 5.412] },
+            { label: 'MiniCPM5-15B-A2.5B-Base', data: [6.852, 9.980, 8.685, 7.789, 6.627, 6.588, 3.313, 4.983] },
+            { label: 'Qwen3-14B-Base', data: [6.874, 9.795, 8.450, 7.845, 6.853, 6.753, 3.311, 5.111] },
+            { label: 'Qwen2.5-14B', data: [6.888, 9.719, 8.239, 7.753, 6.970, 6.894, 3.430, 5.213] },
+            { label: 'Llama-2-13b-hf', data: [7.297, 9.735, 8.048, 7.612, 7.699, 7.525, 4.173, 6.284] },
+            { label: 'Gravity-16B-A3B-Base', data: [7.332, 10.099, 8.686, 8.341, 7.246, 7.248, 3.839, 5.865] }
         ]
     },
     {
         name: 'Uncheatable-Eval-7B',
-        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\ncomputer\nscience', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
+        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\nother', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
         datasets: [
-            { label: 'Qwen3-8B-Base', data: [7.091, 10.890, 8.718, 8.255, 7.207, 7.465, 3.617, 3.482] },
-            { label: 'Meta-Llama-3-8B', data: [7.162, 10.619, 8.295, 7.785, 7.536, 7.541, 4.174, 4.181] },
-            { label: 'RWKV7-g0a3-7.2b-20251029', data: [7.222, 10.164, 8.480, 7.996, 7.440, 7.747, 4.378, 4.347] },
-            { label: 'Qwen2.5-7B', data: [7.323, 11.079, 8.729, 8.449, 7.539, 7.792, 3.868, 3.806] },
-            { label: 'Falcon-H1-7B-Base', data: [7.339, 10.958, 8.576, 8.225, 7.403, 7.569, 4.251, 4.392] },
-            { label: 'Mistral-7B-v0.1', data: [7.406, 10.662, 8.306, 7.976, 7.745, 7.903, 4.612, 4.635] },
-            { label: 'Hunyuan-7B-Pretrain', data: [7.541, 11.509, 8.987, 8.499, 7.653, 8.108, 4.201, 3.829] },
-            { label: 'falcon-mamba-7b', data: [7.548, 10.760, 8.958, 8.589, 7.674, 7.737, 4.437, 4.680] },
-            { label: 'Zamba2-7B', data: [7.582, 10.702, 8.627, 8.074, 7.843, 8.124, 4.833, 4.869] },
-            { label: 'Minitron-8B-Base', data: [7.582, 10.835, 8.654, 8.284, 7.856, 8.230, 4.508, 4.708] },
-            { label: 'Olmo-3-1025-7B', data: [7.595, 11.101, 8.784, 8.522, 7.490, 7.947, 4.930, 4.394] },
-            { label: 'RWKV-x060-World-7B-v3-20241112', data: [7.633, 10.629, 8.753, 8.288, 7.936, 8.109, 4.786, 4.929] }
+            { label: 'Meta-Llama-3.1-8B', data: [6.997, 9.766, 8.085, 7.574, 7.155, 6.967, 3.751, 5.683] },
+            { label: 'rwkv7-g1m-7.2b-20261130', data: [6.998, 9.508, 8.496, 7.880, 7.020, 7.001, 3.719, 5.363] },
+            { label: 'Qwen3.5-9B-Base', data: [7.006, 10.092, 8.723, 7.980, 6.770, 6.721, 3.539, 5.216] },
+            { label: 'rwkv7-g1l-7.2b-20261031', data: [7.022, 9.521, 8.488, 7.873, 7.057, 7.025, 3.745, 5.442] },
+            { label: 'Ministral-3-8B-Base-2512', data: [7.024, 10.097, 8.547, 7.830, 6.960, 6.778, 3.550, 5.410] },
+            { label: 'Mistral-7B-v0.1', data: [7.109, 9.754, 8.090, 7.645, 7.326, 7.177, 3.912, 5.860] },
+            { label: 'Falcon-H1-7B-Base', data: [7.121, 10.067, 8.427, 7.903, 7.062, 6.905, 3.741, 5.741] },
+            { label: 'Qwen3-8B-Base', data: [7.131, 10.124, 8.710, 8.136, 7.106, 7.012, 3.489, 5.341] },
+            { label: 'marin-8b-base', data: [7.156, 9.821, 8.108, 7.776, 7.184, 6.951, 4.140, 6.113] },
+            { label: 'rnj-1', data: [7.258, 10.333, 9.007, 8.612, 7.329, 7.318, 3.182, 5.024] },
+            { label: 'granite-4.1-8b-base', data: [7.284, 10.162, 8.661, 8.194, 7.305, 7.236, 3.752, 5.680] },
+            { label: 'Qwen2.5-7B', data: [7.298, 10.264, 8.662, 8.242, 7.372, 7.323, 3.674, 5.550] }
         ]
     },
     {
         name: 'Uncheatable-Eval-3B',
-        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\ncomputer\nscience', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
+        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\nother', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
         datasets: [
-                { label: 'RWKV7-g1a4-2.9b-20251118', data: [7.486, 10.481, 8.800, 8.310, 7.712, 8.072, 4.553, 4.474] },
-                { label: 'Llama-3.2-3B', data: [7.643, 11.219, 8.701, 8.365, 7.928, 8.065, 4.661, 4.562] },
-                { label: 'Qwen2.5-3B', data: [7.722, 11.575, 9.139, 8.895, 7.911, 8.220, 4.203, 4.113] },
-                { label: 'SmolLM3-3B-Base', data: [7.784, 11.187, 8.905, 8.611, 8.097, 8.631, 4.513, 4.546] },
-                { label: 'RWKV-x070-World-2.9B-v3-20250211', data: [7.800, 10.812, 8.909, 8.501, 8.049, 8.307, 4.955, 5.066] },
-                { label: 'stablelm-3b-4e1t', data: [7.907, 11.211, 8.815, 8.434, 8.299, 8.476, 4.906, 5.207] },
-                { label: 'Falcon-H1-3B-Base', data: [7.936, 11.685, 9.158, 8.910, 7.891, 8.161, 4.832, 4.917] },
-                { label: 'recurrentgemma-2b', data: [8.052, 11.632, 8.951, 8.835, 8.401, 8.488, 4.897, 5.157] },
-                { label: 'RWKV-x060-World-3B-v2.1-20240417', data: [8.147, 11.005, 9.161, 8.815, 8.451, 8.559, 5.479, 5.561] },
-                { label: 'mamba2attn-2.7b', data: [8.204, 11.436, 9.246, 8.947, 8.474, 8.236, 5.336, 5.751] }        ]
+            { label: 'gemma-4-E4B', data: [7.173, 10.098, 8.202, 7.799, 7.473, 7.426, 3.667, 5.549] },
+            { label: 'rwkv7-g1m-2.9b-20261130', data: [7.396, 9.842, 8.861, 8.272, 7.459, 7.437, 4.060, 5.837] },
+            { label: 'Spark-X2.6-4B-Base', data: [7.397, 10.939, 9.257, 8.504, 7.184, 7.274, 3.700, 4.924] },
+            { label: 'Qwen3.5-4B-Base', data: [7.402, 10.601, 9.176, 8.449, 7.115, 7.066, 3.850, 5.560] },
+            { label: 'rwkv7-g1l-2.9b-20261031', data: [7.413, 9.850, 8.846, 8.265, 7.489, 7.455, 4.076, 5.910] },
+            { label: 'gemma-3-4b-pt', data: [7.453, 10.525, 8.374, 8.028, 7.680, 7.510, 4.010, 6.045] },
+            { label: 'Nanbeige4.2-3B-Base', data: [7.468, 11.095, 9.149, 8.364, 7.169, 7.096, 3.854, 5.551] },
+            { label: 'Qwen3-4B-Base', data: [7.477, 10.568, 9.142, 8.581, 7.414, 7.339, 3.692, 5.606] },
+            { label: 'Ministral-3-3B-Base-2512', data: [7.502, 10.803, 9.029, 8.333, 7.402, 7.208, 3.869, 5.867] },
+            { label: 'Llama-3.2-3B', data: [7.541, 10.334, 8.542, 8.138, 7.745, 7.563, 4.218, 6.249] },
+            { label: 'K2-Horizon-3.7B-Pretrain', data: [7.683, 10.646, 9.019, 8.574, 7.672, 7.802, 4.074, 5.991] },
+            { label: 'Falcon-H1-3B-Base', data: [7.693, 10.744, 8.973, 8.526, 7.579, 7.445, 4.246, 6.340] }
+        ]
     },
     {
         name: 'Uncheatable-Eval-1B',
-        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\ncomputer\nscience', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
+        labels: ['Average', 'ao3\nenglish', 'bbc\nnews', 'wikipedia\nenglish', 'arxiv\nother', 'arxiv\nphysics', 'github\ncpp', 'github\npython'],
         datasets: [
-            { label: 'Qwen3-1.7B-Base', data: [7.965, 12.016, 9.743, 9.352, 7.936, 8.350, 4.260, 4.095] },
-            { label: 'rwkv7-g1b-1.5b-20251015', data: [7.969, 10.972, 9.250, 8.843, 8.110, 8.537, 5.041, 5.027] },
-            { label: 'Qwen2.5-1.5B', data: [8.124, 12.114, 9.562, 9.393, 8.270, 8.646, 4.502, 4.384] },
-            { label: 'RWKV-x070-World-1.5B-v3-20250127', data: [8.231, 11.273, 9.320, 8.965, 8.431, 8.758, 5.385, 5.483] },
-            { label: 'SmolLM2-1.7B', data: [8.298, 11.536, 9.373, 9.351, 8.547, 9.047, 5.080, 5.152] },
-            { label: 'Llama-3.2-1B', data: [8.306, 12.036, 9.331, 9.097, 8.556, 8.755, 5.267, 5.101] },
-            { label: 'Index-1.9B', data: [8.340, 11.831, 9.493, 9.069, 8.497, 8.561, 5.380, 5.547] },
-            { label: 'stablelm-2-1_6b', data: [8.396, 11.761, 9.237, 8.943, 8.762, 9.088, 5.558, 5.425] },
-            { label: 'Falcon-H1-1.5B-Deep-Base', data: [8.505, 12.144, 9.666, 9.482, 8.407, 8.968, 5.497, 5.368] },
-            { label: 'RWKV-x060-World-1B6-v2.1-20240328', data: [8.564, 11.434, 9.555, 9.276, 8.822, 8.990, 5.906, 5.968] },
-            { label: 'Falcon-H1-1.5B-Base', data: [8.639, 12.287, 9.796, 9.645, 8.507, 9.089, 5.635, 5.514] },
-            { label: 'mamba2-1.3b', data: [8.699, 11.944, 9.710, 9.463, 8.925, 8.714, 5.851, 6.286] },
-            { label: 'RWKV-5-World-1B5-v2-20231025', data: [8.715, 11.595, 9.731, 9.451, 8.977, 9.103, 6.039, 6.110] },
-            { label: 'mamba-1.4b-hf', data: [8.806, 12.026, 9.783, 9.552, 9.081, 8.836, 5.958, 6.408] }
+            { label: 'gemma-4-E2B', data: [7.753, 10.739, 8.610, 8.274, 8.078, 8.051, 4.237, 6.279] },
+            { label: 'rwkv7-g1m-1.5b-20261130', data: [7.895, 10.352, 9.379, 8.825, 7.955, 7.927, 4.479, 6.351] },
+            { label: 'rwkv7-g1l-1.5b-20261031', data: [7.909, 10.357, 9.365, 8.813, 7.984, 7.942, 4.493, 6.407] },
+            { label: 'Qwen3-1.7B-Base', data: [8.048, 11.229, 9.713, 9.192, 7.997, 7.930, 4.108, 6.164] },
+            { label: 'Qwen3.5-2B-Base', data: [8.146, 11.453, 9.979, 9.233, 7.820, 7.767, 4.470, 6.301] },
+            { label: 'Index-1.9B', data: [8.149, 10.955, 9.285, 8.834, 8.156, 7.942, 4.754, 7.120] },
+            { label: 'Spark-X2.5-1.7B-Base', data: [8.154, 11.599, 9.823, 9.174, 8.074, 8.029, 4.319, 6.063] },
+            { label: 'Qwen2.5-1.5B', data: [8.167, 11.268, 9.504, 9.167, 8.277, 8.246, 4.337, 6.372] },
+            { label: 'Falcon-H1-1.5B-Deep-Base', data: [8.214, 11.166, 9.449, 9.052, 8.074, 8.090, 4.763, 6.905] },
+            { label: 'Youtu-LLM-2B-Base', data: [8.215, 12.042, 9.942, 9.069, 8.074, 8.038, 4.234, 6.104] },
+            { label: 'SmolLM2-1.7B', data: [8.228, 10.686, 9.244, 9.088, 8.572, 8.635, 4.560, 6.813] },
+            { label: 'Llama-3.2-1B', data: [8.279, 11.155, 9.174, 8.860, 8.529, 8.333, 4.864, 7.037] }
         ]
     },
     {
       name: 'RWKV-7-MMLU-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'MMLU', type: 'bar', data: [0.765, 0.660, 0.622, 0.505] },
-          { name: 'MMLU COT', type: 'bar', data: [0.827, 0.731, 0.669, 0.542] }
+          { name: 'MMLU (0-shot NoCoT)', type: 'bar', data: [0.764, 0.644, 0.611, 0.516] }
       ]
     },
     {
       name: 'RWKV-7-MMLU-PRO-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'MMLU-PRO', type: 'bar', data: [0.502, 0.361, 0.322, 0.222] },
-          { name: 'MMLU-PRO COT', type: 'bar', data: [0.612, 0.526, 0.433, 0.292] }
+          { name: 'MMLU-Pro (0-shot NoCoT)', type: 'bar', data: [0.426, 0.317, 0.233, 0.179] }
       ]
     },
     {
       name: 'RWKV-7-MMLU-Variants-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'MMLU Redux', type: 'bar', data: [0.787, 0.685, 0.641, 0.529] },
-          { name: 'Redux COT', type: 'bar', data: [0.863, 0.772, 0.699, 0.569] },
-          { name: 'MMMLU', type: 'bar', data: [0.765, 0.660, 0.622, 0.505] },
-          { name: 'MMMLU COT', type: 'bar', data: [0.827, 0.731, 0.669, 0.541] }
+          { name: 'MMLU Redux 2.0 (0-shot NoCoT)', type: 'bar', data: [0.771, 0.686, 0.629, 0.551] }
       ]
     },
     {
       name: 'RWKV-7-GSM8K-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'GSM8K COT', type: 'bar', data: [0.923, 0.851, 0.766, 0.585] }
+          { name: 'GSM8K (CoT, avg@1)', type: 'bar', data: [0.931, 0.875, 0.694, 0.537] }
       ]
     },
     {
       name: 'RWKV-7-MATH500-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'MATH500', type: 'bar', data: [0.768, 0.635, 0.495, 0.298] }
+          { name: 'MATH-500 (CoT, avg@8)', type: 'bar', data: [0.906, 0.747, 0.579, 0.347] }
       ]
     },
     {
       name: 'RWKV-7-GeneralMath-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'Hendrycks Math', type: 'bar', data: [0.558, 0.488, 0.383, 0.246] },
-          { name: 'SVAMP', type: 'bar', data: [0.942, 0.926, 0.840, 0.683] },
-          { name: 'ASDiv', type: 'bar', data: [0.923, 0.905, 0.844, 0.735] },
-          { name: 'MAWPS', type: 'bar', data: [0.949, 0.924, 0.890, 0.813] },
-          { name: 'GSM+', type: 'bar', data: [0.767, 0.685, 0.575, 0.406] },
-          { name: 'Algebra 222', type: 'bar', data: [0.892, 0.856, 0.795, 0.658] },
-          { name: 'Math Odyssey', type: 'bar', data: [0.494, 0.401, 0.320, 0.202] }
+          { name: 'Hendrycks MATH (avg@4)', type: 'bar', data: [0.915, 0.748, 0.585, 0.350] },
+          { name: 'GSM+ (avg@1)', type: 'bar', data: [0.847, 0.763, 0.566, 0.402] },
+          { name: 'OlympiadBench (avg@1)', type: 'bar', data: [0.585, 0.382, 0.148, 0.047] },
+          { name: 'AIME 24 (avg@128)', type: 'bar', data: [0.504, 0.176, 0.017, 0.002] },
+          { name: 'AIME 25 (avg@128)', type: 'bar', data: [0.403, 0.169, 0.049, 0.006] }
       ]
     },
     {
       name: 'RWKV-7-IFEval-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'IFEval (strict prompt-level)', type: 'bar', data: [0.689, 0.579, 0.494, 0.421] }
+          { name: 'IFEval (CoT)', type: 'bar', data: [0.760, 0.638, 0.519, 0.414] },
+          { name: 'IFBench Test (CoT)', type: 'bar', data: [0.280, 0.213, 0.107, 0.097] },
+          { name: 'IFBench Multiturn (CoT)', type: 'bar', data: [0.324, 0.256, 0.196, 0.143] }
       ]
     },
     {
       name: 'RWKV-7-GPQA-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'GPQA Main', type: 'bar', data: [0.379, 0.308, 0.333, 0.283] },
-          { name: 'GPQA Main COT', type: 'bar', data: [0.429, 0.317, 0.326, 0.279] },
-          { name: 'SuperGPQA', type: 'bar', data: [0.288, 0.220, 0.194, 0.158] }
+          { name: 'GPQA Main (avg@1)', type: 'bar', data: [0.484, 0.345, 0.277, 0.263] },
+          { name: 'GPQA Diamond (avg@16)', type: 'bar', data: [0.484, 0.345, 0.275, 0.262] }
       ]
     },
     {
       name: 'RWKV-7-Coding-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1l-13.3b', 'rwkv7-g1l-7.2b', 'rwkv7-g1l-2.9b', 'rwkv7-g1l-1.5b'],
       series: [
-          { name: 'HumanEval', type: 'bar', data: [0.817, 0.640, 0.537, 0.396] },
-          { name: 'HumanEval+', type: 'bar', data: [0.762, 0.604, 0.494, 0.348] },
-          { name: 'MBPP', type: 'bar', data: [0.820, 0.757, 0.627, 0.439] },
-          { name: 'MBPP+', type: 'bar', data: [0.706, 0.640, 0.550, 0.368] }
+          { name: 'HumanEval (avg@16)', type: 'bar', data: [0.821, 0.720, 0.550, 0.481] },
+          { name: 'HumanEval+ (avg@16)', type: 'bar', data: [0.814, 0.688, 0.520, 0.432] },
+          { name: 'MBPP (avg@8)', type: 'bar', data: [0.715, 0.597, 0.484, 0.410] },
+          { name: 'MBPP+ (avg@8)', type: 'bar', data: [0.708, 0.664, 0.570, 0.458] },
+          { name: 'BigCodeBench (avg@4)', type: 'bar', data: [0.413, 0.336, 0.255, 0.160] }
       ]
     },
     {
       name: 'RWKV-7-Chinese-Benchmark',
-      model: ['rwkv7-g0b-13.3b', 'rwkv7-g0b-7.2b', 'rwkv7-g1b-2.9b', 'rwkv7-g1b-1.5b'],
+      model: ['rwkv7-g1m-13.3b', 'rwkv7-g1m-7.2b', 'rwkv7-g1m-2.9b', 'rwkv7-g1m-1.5b'],
       series: [
-          { name: 'C-Eval', type: 'bar', data: [0.640, 0.540, 0.496, 0.427] },
-          { name: 'C-Eval COT', type: 'bar', data: [0.674, 0.563, 0.513, 0.426] },
-          { name: 'CMMLU', type: 'bar', data: [0.667, 0.564, 0.523, 0.422] },
-          { name: 'CMMLU COT', type: 'bar', data: [0.689, 0.598, 0.556, 0.442] }
+          { name: 'C-Eval (0-shot NoCoT)', type: 'bar', data: [0.629, 0.549, 0.480, 0.379] }
       ]
     },
     {
