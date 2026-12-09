@@ -9,6 +9,7 @@ import { getMDXComponents } from '@/mdx-components';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import DocsFooter from '@/components-docs/ui/footer';
+import PageToc from '@/components-docs/ui/page-toc';
 
 export default async function Page(props: PageProps<'/tutorials/[[...slug]]'>) {
   const params = await props.params;
@@ -20,6 +21,7 @@ export default async function Page(props: PageProps<'/tutorials/[[...slug]]'>) {
   return (
     <DocsPage 
       toc={page.data.toc} 
+      tableOfContent={{ single: true, component: <PageToc items={page.data.toc} /> }}
       full={page.data.full}
       footer={
         {
