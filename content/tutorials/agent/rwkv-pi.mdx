@@ -1,0 +1,198 @@
+---
+title: RWKV 模型接入 Pi Coding Agent
+description: 在 Linux、WSL2 或 Windows 上安装 RWKV-Pi，启动本地推理服务，在 Pi 中调用 RWKV 模型读写项目文件和运行测试。
+keywords: [Pi Coding Agent, RWKV-Pi, RWKV Agent, 本地编程, Linux, WSL2, Windows, RWKV7-Pi-7.2B]
+---
+
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { CallOut } from 'components-docs/call-out/call-out.tsx'
+
+用 [RWKV-Pi](https://github.com/w1c2j3/rwkv-pi) 将本地 RWKV 模型接入 Pi Coding Agent（简称 Pi）。安装完成后，在项目目录运行 `pi`，就可以让模型读取文件、修改代码和运行测试。
+
+## 先看空闲显存
+
+准备一张 12 GB 或更大显存的 NVIDIA 显卡，预留至少 20 GB 磁盘空间。默认用 CUDA 12.9，也可选择 13.2。驱动需要支持所选版本，无需单独安装 CUDA Toolkit。
+
+~~~bash
+nvidia-smi --id=0 --query-gpu=memory.total,memory.free --format=csv
+~~~
+
+第二列是 GPU 0 的空闲显存。安装脚本会根据这个数值，自动下载对应的 [RWKV7-Pi 7.2B v0.2 权重](https://huggingface.co/RWKV-Agent-Lab/RWKV7-Agent-7.2B-OpenSource)。
+
+| GPU 0 空闲显存 | 自动选择 | 下载体积 | 参考显存占用 |
+| --- | --- | --- | --- |
+| 低于 16,000 MiB，或无法读数 | W8A16 量化版 | 7.16 GiB | 约 8.5 GB |
+| 至少 16,000 MiB | BF16 原版 | 13.41 GiB | 约 14.2 GB |
+
+显存占用参考[项目部署指南](https://github.com/w1c2j3/rwkv-pi/blob/ab54f6a868c5c491212cc2182e924af2319acb5c/docs/LOCAL_DEPLOYMENT.zh-CN.md)。即使显卡有 16 GB 显存，其他程序占用显存后，脚本也可能选择 W8A16。空闲显存低于 9,000 MiB 时，建议先关闭占用显存的程序。
+
+## 安装 RWKV-Pi[#安装]
+
+[安装脚本](https://github.com/w1c2j3/rwkv-pi/tree/ab54f6a868c5c491212cc2182e924af2319acb5c/scripts)会安装 Pi 客户端、下载模型和练习项目，并启动 Lightning CUDA 推理服务。默认使用 8000 端口。
+
+<CallOut type="alert" className="[overflow-wrap:anywhere]">
+**重新安装前请备份配置。** 脚本会重写安装目录下的 `rwkv-pi/.env` 和引擎配置。如果当前终端已设置 `DEEPSEEK_API_KEY`，脚本会将这个[可选的联网密钥](#可选的联网检索和多-agent-协作)保存到 `.env`。
+</CallOut>
+
+在空目录中下载对应系统的脚本。需要指定模型精度、端口或下载源时，按下表在安装命令末尾添加参数。
+
+<Tabs groupId="rwkv-pi-os" items={['Linux / WSL2', 'Windows PowerShell']}>
+<Tab value="Linux / WSL2">
+
+在 x86_64 Linux 或 WSL2 中打开 Bash，确认已安装 Python 3，且 `nvidia-smi` 能看到显卡。Ubuntu 缺少 Git、curl 等工具时，脚本会尝试用 `apt` 安装。
+
+~~~bash
+curl -fL https://raw.githubusercontent.com/w1c2j3/rwkv-pi/ab54f6a868c5c491212cc2182e924af2319acb5c/scripts/quickstart-linux.sh -o quickstart-linux.sh
+~~~
+
+[查看 Linux 脚本](https://github.com/w1c2j3/rwkv-pi/blob/ab54f6a868c5c491212cc2182e924af2319acb5c/scripts/quickstart-linux.sh)。确认下载成功后执行以下命令。
+
+~~~bash
+bash ./quickstart-linux.sh
+~~~
+
+默认安装目录为 `~/rwkv-agent`。
+
+| 参数 | 用途 |
+| --- | --- |
+| `--dir /data/rwkv-agent` | 自定义安装目录 |
+| `--precision bf16` 或 `--precision w8a16` | 指定权重 |
+| `--cuda 13.2` | 切换 CUDA 版本 |
+| `--port 8001` | 避开已占用的 8000 端口 |
+| `--official-hf` | 切换到官方源 |
+| `--install-only` | 安装后暂不启动 |
+
+</Tab>
+<Tab value="Windows PowerShell">
+
+适用于 Windows 10 / 11 x64。脚本会检查 Node.js、Git 和 Python，缺少依赖时尝试用 `winget` 安装。建议选用不含空格和中文的安装目录。以下示例用 `D:\rwkv-agent`，没有 D 盘时请改为实际路径。
+
+~~~powershell
+curl.exe -fL https://raw.githubusercontent.com/w1c2j3/rwkv-pi/ab54f6a868c5c491212cc2182e924af2319acb5c/scripts/quickstart-windows.ps1 -o quickstart-windows.ps1
+~~~
+
+[查看 Windows 脚本](https://github.com/w1c2j3/rwkv-pi/blob/ab54f6a868c5c491212cc2182e924af2319acb5c/scripts/quickstart-windows.ps1)。确认下载成功后，在允许执行本地脚本的 PowerShell 中运行。
+
+~~~powershell
+.\quickstart-windows.ps1 -InstallDir 'D:\rwkv-agent'
+~~~
+
+| 参数 | 用途 |
+| --- | --- |
+| `-Precision bf16` 或 `-Precision w8a16` | 指定权重 |
+| `-Cuda 13.2` | 切换 CUDA 版本 |
+| `-Port 8001` | 避开已占用的 8000 端口 |
+| `-HfEndpoint https://huggingface.co` | 切换到官方源 |
+| `-InstallOnly` | 安装后暂不启动 |
+
+</Tab>
+</Tabs>
+
+## 在 Pi 中验证模型连接[#确认引擎和示例都可用]
+
+新开终端，检查本地推理服务。
+
+~~~bash
+rwkv-engine status
+~~~
+
+输出应显示 `ONLINE`、服务地址和模型名。默认地址为 `http://127.0.0.1:8000/v1`，模型名应包含 `RWKV7-Pi-7.2B-v0.2`。如果显示 `OFFLINE`，先执行 `rwkv-engine start`。
+
+进入项目目录，运行下面的命令启动 Pi。
+
+~~~bash
+pi
+~~~
+
+在 Pi 中输入「请列出当前目录下的文件，并说明你使用了哪个工具。不要修改文件。」查看终端里的工具调用记录，核对返回的文件名与目录内容是否一致。
+
+## 接入示例：修复搜索错误[#让-pi-修一次搜索错误]
+
+另开终端，运行 `rwkv-demos list`。找到 `06-textindex` 后，进入它的目录，先运行一次测试。如果安装时改过目录，请替换第一行的路径。
+
+<Tabs groupId="rwkv-pi-os" items={['Linux / WSL2', 'Windows PowerShell']}>
+<Tab value="Linux / WSL2">
+
+~~~bash
+cd ~/rwkv-agent/demos/06-textindex
+python3 -m unittest discover -s tests
+~~~
+
+</Tab>
+<Tab value="Windows PowerShell">
+
+~~~powershell
+Set-Location 'D:\rwkv-agent\demos\06-textindex'
+python -m unittest discover -s tests
+~~~
+
+</Tab>
+</Tabs>
+
+未修改的示例会显示 `Ran 30 tests` 和 `FAILED (failures=5)`。在当前目录运行 `pi`，发送下面的任务。
+
+~~~text
+运行当前项目的单元测试时，有 5 个搜索测试失败。
+输入非空查询词也只得到空列表。请检查 textindex/index.py 中的 search()，
+用最小改动修复它，不要改测试。重新运行测试并说明原因。
+~~~
+
+Pi 完成后，退出 Pi，或在同一目录另开终端，重新运行上面的测试命令。Linux 和 WSL2 用 `python3`，Windows 用 `python`。
+
+看到 `Ran 30 tests` 和 `OK` 就通过了。Windows 上如果显示 `OK (skipped=1)`，表示有一项测试被跳过。加 `-v` 查看原因。最后检查 `search()` 的改动和测试文件，确认修复的是搜索逻辑。
+
+<details>
+<summary>对照答案与重做方法</summary>
+
+`search()` 在拆分查询词后把条件写反了。只有没有查询词时才应该提前返回空列表。检查 Pi 是否修复了这处判断，以及是否保留了原来的测试。
+
+<CallOut type="alert" className="[overflow-wrap:anywhere]">
+**重置会覆盖练习中的修改。** 请先保存需要的文件，并保留命令中的 `06-textindex`。省略项目名会重置全部示例。
+</CallOut>
+
+退出 Pi，在上一级 `demos` 目录打开终端，执行以下命令。
+
+~~~bash
+rwkv-demos reset 06-textindex
+~~~
+
+</details>
+
+## 其他练习和常用命令
+
+完整题目在安装目录下的 `demos/PROMPTS.zh-CN.md`。
+
+| 目录 | 任务 |
+| --- | --- |
+| `01-portal-security` | 检查并修复示例应用的安全问题 |
+| `02-nginx-gateway` | 排查 Nginx 配置差异 |
+| `03-warehouse-reconcile` | 对照 CSV 和 SQLite 核账 |
+| `04-python-web-research` | 联网核验 Python 文档，需 API Key |
+| `05-routemap` | 跨多个模块排查路由故障 |
+| `06-textindex` | 定位搜索回归 |
+| `07-cachebox-git` | 从 Git 历史定位引入错误的改动 |
+
+### 管理推理服务
+
+| 命令 | 用途 |
+| --- | --- |
+| `pi` | 在当前项目启动 Agent，引擎未启动时会尝试启动 |
+| `rwkv-engine logs` | 查看引擎日志 |
+| `rwkv-engine restart` | 修改配置后重启引擎 |
+| `rwkv-engine stop` | 停止引擎并释放显存 |
+
+## 可选的联网检索和多 Agent 协作[#可选的联网检索和多-agent-协作]
+
+只在本地读写文件和运行测试时，无需配置 API Key。要使用 `web_search`、`web_fetch` 或让 DeepSeek 规划任务，先创建 [DeepSeek API Key](https://platform.deepseek.com/api_keys)。启用这些功能会向外部服务发送请求，可能产生费用。
+
+打开安装目录下的 `rwkv-pi/.env`，将同一个密钥填入 `DEEPSEEK_API_KEY` 和 `RWKV_WEB_API_KEY`，保存后重新启动 `pi`。请勿分享或提交这个文件。
+
+需要多 Agent 协作时，在 Pi 中输入 `/rwkv-subagent` 开启协作。DeepSeek 负责规划和审查，本地 RWKV 子 Agent 执行任务。`/rwkv-subagent cost` 查看用量估算，`/rwkv-subagent off` 切回本地模式。
+
+## 常见问题
+
+- **出现 `Local Lightning tokenizer vocab not found or hash-mismatched`**。客户端会改用引擎的 `/v1/tokens/count` 接口计算 token 数。
+- **模型一直在改同一个文件**。先中止当前任务，自己运行测试、查看改动，再决定是否继续。重做练习时先保存需要的内容，只重置当前示例。
+- **找不到命令**。重新打开终端，确认安装目录的 `bin` 已加入 PATH。若构建失败，检查 Git、npm 和 Node.js 版本，客户端要求 Node.js 22.19.0 或更高版本。
+- **服务无法连接**。先看 `rwkv-engine logs`，检查显存和端口。如果代理接管了本机流量，让 `127.0.0.1` 直连。
+- **子 Agent 并发时显存不足**。检查 Linux 的 `engine.conf` 中的 `DECODE_BATCH` 或 Windows 的 `engine.json` 中的 `decodeBatch`。降低数值后运行 `rwkv-engine restart`。没有系统沙箱时，工作区副本只能分开文件改动，仍需检查命令权限。
