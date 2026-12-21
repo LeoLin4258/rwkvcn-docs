@@ -1,0 +1,110 @@
+---
+title: RWKV 模型接入 DeepSeek Harness
+description: 在 Windows 上用 Lightning CUDA 启动本地 RWKV 服务，在 DeepSeek Harness 中安装插件、配置模型和适配器，验证文件写入。
+keywords: [RWKV Agent, DeepSeek Harness, DSH, RWKV7-DSH-7.2B, NoRA, Windows, rwkv_lightning_cuda]
+---
+
+import { CallOut } from 'components-docs/call-out/call-out.tsx'
+
+在 Windows 上，用 Lightning CUDA 运行 RWKV 模型，通过 `dsh-rwkv-plugin` 接入 DeepSeek Harness（DSH）。接入后，在 DSH 桌面端选择工作区和模型，就可以让 RWKV 读写项目文件。
+
+## 下载模型和软件
+
+准备一台装有 NVIDIA 显卡的 Windows x64 电脑，建议显存至少 12 GB，磁盘预留 25 GB。打开 PowerShell，运行 `nvidia-smi` 查看驱动支持的 CUDA 版本。
+
+<CallOut type="alert" className="[overflow-wrap:anywhere]">
+**底模和适配器（Adapter）必须配套。** 本教程的 DSH v0.1 适配器只匹配 **G1l 7.2B（20261031，ctx34304）**。换用其他版本的 7.2B 底模会导致校验失败。
+
+已有这份底模时，只需下载适配器。使用其他底模时，请先在 [DSH 模型卡](https://huggingface.co/RWKV-Agent-Lab/RWKV7-DSH-7.2B)确认是否有配套的适配器。
+</CallOut>
+
+1. 安装 [DeepSeek Harness 桌面版](https://deepseek.com/harness/)。[插件要求](https://github.com/No-22-Github/dsh-rwkv-plugin/blob/917657dcb37b0522541948e5c7e66b216fab802f/INSTALL.md)桌面版为 `0.2.2-alpha.3` 或更高版本。
+2. 驱动支持 CUDA 12.9 或更高版本时，下载 [Lightning CUDA 的 Windows x64 压缩包](https://github.com/Alic-Li/rwkv_lightning_cuda/releases/download/v1.8.22/rwkv-lightning-v1.8.22-windows-x64-cuda12.9.zip)（`rwkv-lightning-v1.8.22-windows-x64-cuda12.9.zip`），无需另装 CUDA Toolkit。
+3. [G1l 7.2B 底模](https://huggingface.co/BlinkDL/rwkv7-g1/resolve/539d26cef5908d8313c1e0d080321a3e608aeddf/rwkv7-g1l-7.2b-20261031-ctx34304.pth)（[魔搭下载](https://modelscope.cn/models/Blink_DL/rwkv7-g1/resolve/3fa94c6a329c561a63ad720c77212621d1602757/rwkv7-g1l-7.2b-20261031-ctx34304.pth)），文件名为 `rwkv7-g1l-7.2b-20261031-ctx34304.pth`，约 13.41 GiB。
+4. [DSH v0.1 适配器](https://huggingface.co/RWKV-Agent-Lab/RWKV7-DSH-7.2B/resolve/7c1b8b5a65aaa18f34f701cab8bb07fa134473d6/RWKV7-DSH-7.2B-v0.1-adapter-r64.pth)，文件名为 `RWKV7-DSH-7.2B-v0.1-adapter-r64.pth`，约 288 MiB。
+
+把两个 `.pth` 文件放在 `D:\RWKV`，将压缩包中的程序和配套文件完整解压到 `D:\RWKV\bundle`。确认 `rwkv_lighting_cuda.exe` 直接位于 `bundle` 下。如果更换了根目录，保持下面的相对位置即可。
+
+~~~text
+D:\RWKV\
+├─ rwkv7-g1l-7.2b-20261031-ctx34304.pth
+├─ RWKV7-DSH-7.2B-v0.1-adapter-r64.pth
+└─ bundle\
+   ├─ rwkv_lighting_cuda.exe
+   ├─ rwkv_quantize.exe
+   ├─ rwkv_vocab_v20230424.txt
+   └─ 其他运行文件
+~~~
+
+## 启动本地推理服务
+
+在 `D:\RWKV\bundle` 文件夹中打开 PowerShell。首次使用时，运行下面的命令将底模量化为 W8A16。量化后的模型约 7 GiB，保存在 `D:\RWKV`。适配器无需量化。
+
+~~~powershell
+.\rwkv_quantize.exe --format w8a16 '..\rwkv7-g1l-7.2b-20261031-ctx34304.pth' '..\dsh-base.w8a16.rwkvq'
+~~~
+
+<CallOut type="alert" className="[overflow-wrap:anywhere]">
+**量化后请将这两个文件保存在同一目录。**
+
+`dsh-base.w8a16.rwkvq`<br />
+`dsh-base.w8a16.rwkvq.source.json`
+
+移动模型时请一起复制。Lightning 需要用第二个文件[核对原始底模](https://github.com/Alic-Li/rwkv_lightning_cuda/blob/v1.8.22/src/miss/README.md#L146-L153)。
+</CallOut>
+
+在同一窗口执行下面两行，启动推理服务。第一行将[适配器暂存上限](https://github.com/Alic-Li/rwkv_lightning_cuda/blob/v1.8.22/src/miss/README.zh-CN.md#L143-L153)从 128 MiB 调到 512 MiB，以便加载约 288 MiB 的 DSH 适配器。以后启动时，在 `bundle` 目录执行这两行即可。
+
+~~~powershell
+$env:RWKV_ADAPTER_STAGING_MIB = '512'
+.\rwkv_lighting_cuda.exe --model-path '..\dsh-base.w8a16.rwkvq' --vocab-path '.\rwkv_vocab_v20230424.txt' --chunk-load --decode-batch-size 1
+~~~
+
+保留这个窗口，在浏览器中打开 [`http://127.0.0.1:8000/v1/models`](http://127.0.0.1:8000/v1/models)。记下返回的 `id`，本例为 `dsh-base.w8a16`。添加模型时会用到这个 ID。
+
+## 安装 RWKV 插件
+
+打开 DSH，在左侧选择 **插件 → 添加插件**，输入 [`dsh-rwkv-plugin`](https://github.com/No-22-Github/dsh-rwkv-plugin/blob/917657dcb37b0522541948e5c7e66b216fab802f/INSTALL.md)，点击 **安装 → 立即启用**。
+
+![在添加插件窗口中输入插件包名](./images/dsh-add-plugin.png)
+
+## 连接模型并上传适配器
+
+打开 **设置 → RWKV Agent → 添加模型**。
+
+1. 后端选 **rwkv_lightning CUDA**，服务地址填 `http://127.0.0.1:8000`，末尾不加 `/v1`。
+2. **上游模型 ID** 填模型列表返回的 `id`，本例为 `dsh-base.w8a16`。**State** 保持 **不用 state**。
+3. 在 **Adapter** 一栏点击 **上传**，选择 `RWKV7-DSH-7.2B-v0.1-adapter-r64.pth`，把 ID 填为 `rwkv7-dsh-v0.1`，再点击一次 **上传**。
+4. 点击 **刷新**，在服务器列表里选中 `rwkv7-dsh-v0.1`。确认该条目显示 **使用中**，且没有“未在服务器列表中”的提示，再点击 **保存**。
+
+![Adapter 列表中选中了 NoRA rank 64 适配器，模型 ID 以本机返回值为准](./images/dsh-select-adapter.png)
+
+## 在新会话中选择 RWKV 模型
+
+新建会话，选择一个空文件夹作为工作区。在输入框上方选择 **RWKV Agent**，右下角选择刚保存的本地模型。
+
+![在新会话中选择 RWKV Agent 预设和本地模型](./images/dsh-new-session.png)
+
+确认会话中显示刚保存的模型名。以后使用自己的项目时，选择对应的工作区和模型即可。
+
+## 接入示例：生成本地网页[#生成第一个网页]
+
+在空工作区中发送下面的要求。如果 DSH 请求写入权限，确认目标是工作区里的 `index.html` 再允许写入。
+
+~~~text
+帮我写一个网页，用中文介绍什么是 Agent。举一个读代码、修复错误、运行测试的例子。
+把样式和正文都写在当前目录的 index.html，不引用外部资源。
+~~~
+
+在 DSH 中查看工具调用记录，确认写入成功，工作区里也出现了 `index.html`。点击记录中的文件名预览网页，检查标题和例子是否齐全。
+
+![左侧是 index.html 的写入记录，右侧是生成的网页](./images/dsh-web-preview.png)
+
+用完后，在运行 Lightning 的窗口按 Ctrl+C 释放显存。下次使用时，先[启动推理服务](#启动本地推理服务)，再回到 DSH 的模型设置中[重新上传并选中适配器](#连接模型并上传适配器)。
+
+## 常见问题
+
+- **找不到模型**。检查服务窗口是否还在运行，再打开[模型列表](http://127.0.0.1:8000/v1/models)。若返回其他模型，检查 8000 端口是否被其他服务占用。
+- **出现 `adapter base fingerprint mismatch`**。先核对底模与适配器是否配套，再检查量化文件旁的 `.source.json`。如果文件丢失，用配套的原始 `.pth` [重新量化](#启动本地推理服务)，重启服务并重新上传适配器。
+- **上传失败**。确认上传的是约 288 MiB 的适配器，启动服务前已在同一窗口设置 `RWKV_ADAPTER_STAGING_MIB`。
+- **只回复文字，没有生成文件**。确认预设是 **RWKV Agent**，适配器显示 **使用中**，再检查工作区的写入权限。
